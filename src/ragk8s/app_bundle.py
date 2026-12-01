@@ -164,6 +164,7 @@ def _agreement(raw: dict[str, Any] | None) -> dict[str, Any] | None:
         return None
     return {
         "annotator": raw.get("annotator", "human"),
+        "reviewed_by": raw.get("reviewed_by"),
         "n_items": raw.get("n_items", 0),
         "metrics": [
             {

@@ -37,8 +37,8 @@ function GenRows({ rows }: { rows: (GenerationRow | null | undefined)[] }) {
     { label: "Citation coverage", cell: (r) => <Est e={r.citation_coverage} /> },
     { label: "Correct refusals", cell: (r) => <Count rate={r.refusal_rate} n={r.n_impossible} /> },
     { label: "False refusals", cell: (r) => <Count rate={r.false_refusal_rate} n={r.n_factual} /> },
-    { label: "Faithfulness", sub: "LLM judge", cell: (r) => <Est e={r.faithfulness} /> },
-    { label: "Answer relevancy", sub: "LLM judge", cell: (r) => <Est e={r.answer_relevancy} /> },
+    { label: "Faithfulness", sub: "Automated (RAGAS)", cell: (r) => <Est e={r.faithfulness} /> },
+    { label: "Answer relevancy", sub: "Automated (RAGAS)", cell: (r) => <Est e={r.answer_relevancy} /> },
     { label: "Seconds per answer", cell: (r) => num(r.seconds_mean) },
   ];
   return (
@@ -115,10 +115,29 @@ function Agreement({ a }: { a: JudgeAgreement }) {
           ))}
         </tbody>
       </table>
-      {!human && <p className="mt-3 text-xs text-warn">Agreement between two models, not a human validation.</p>}
+      <dl className="mt-4 space-y-2 border-t border-line pt-4 text-xs leading-relaxed text-muted">
+        <div>
+          <dt className="inline font-medium text-fg">Scale: </dt>
+          <dd className="inline">1 = fully, 0.5 = partly, 0 = not at all.</dd>
+        </div>
+        <div>
+          <dt className="inline font-medium text-fg">Faithfulness: </dt>
+          <dd className="inline">is every statement of the answer supported by the retrieved excerpts?</dd>
+        </div>
+        <div>
+          <dt className="inline font-medium text-fg">Answer relevancy: </dt>
+          <dd className="inline">does the answer directly address the question?</dd>
+        </div>
+      </dl>
+      {!human && (
+        <p className="mt-3 text-xs text-warn">
+          Cross-check by another model, not a human validation
+          {a.reviewed_by ? `; the ${a.reviewed_by}'s review of these labels was not blind` : ""}.
+        </p>
+      )}
       <p className="mt-2 text-xs leading-relaxed text-muted">
-        Means: annotator / judge. Bias = judge minus annotator. Levels agree, but almost every answer is rated good
-        (ceiling effect), so whether the judge can rank answers is not tested here.
+        Means: annotator / judge. Bias = judge minus annotator. Levels agree (MAE ≤ 0.13), but almost every answer is
+        rated good (ceiling effect), so whether the judge can rank answers is not tested here.
       </p>
     </>
   );
@@ -135,6 +154,9 @@ export function ScoresPage() {
   const fp32 = (data.onnx_parity as { configs?: Record<string, Record<string, { identical_context?: number }>> } | null)
     ?.configs?.fixed_hybrid?.fp32?.identical_context;
   const agreement = gen?.judge_complete ? gen.judge_agreement : null;
+  const judge = gen?.judge;
+  const judgeModel = judge && typeof judge === "object" && typeof judge.model === "string" ? judge.model : null;
+  const judgeName = judgeModel ? <code className="text-xs">{judgeModel}</code> : "an LLM judge";
 
   return (
     <div className="space-y-8">
@@ -204,12 +226,17 @@ export function ScoresPage() {
           </Card>
 
           <Card>
-            <CardHead title="LLM judge"
+            <CardHead title="Automated evaluation"
               sub={agreement ? (
-                <>
-                  {agreement.n_items} answers labelled blind (0 / 0.5 / 1) by{" "}
-                  {agreement.annotator === "human" ? "a human" : <code className="text-xs">{agreement.annotator}</code>}.
-                </>
+                agreement.annotator === "human" ? (
+                  <>RAGAS scores from {judgeName}, checked on {agreement.n_items} answers labelled blind by a human.</>
+                ) : (
+                  <>
+                    RAGAS scores from {judgeName}, cross-checked on {agreement.n_items} blind answers labelled by{" "}
+                    <code className="text-xs">{agreement.annotator}</code>
+                    {agreement.reviewed_by ? `, then reviewed and accepted unchanged by the ${agreement.reviewed_by}` : ""}.
+                  </>
+                )
               ) : undefined} />
             {agreement ? (
               <Agreement a={agreement} />

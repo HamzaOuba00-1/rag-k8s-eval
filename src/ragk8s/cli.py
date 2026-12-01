@@ -252,8 +252,9 @@ def _cmd_validation(args: argparse.Namespace) -> int:
             path=Path(args.path) if args.path else validation.SHEET_PATH,
             out=Path(args.out) if args.out else validation.OUT_PATH,
             annotator=args.annotator,
+            reviewed_by=args.reviewed_by,
         )
-        print(f"annotator: {result['annotator']}")
+        print(f"annotator: {result['annotator']}" + (f", reviewed by: {args.reviewed_by}" if args.reviewed_by else ""))
         for metric, a in result["metrics"].items():
             print(
                 f"{metric:<18} n={a['n']} spearman={a['spearman']:.2f}"
@@ -412,6 +413,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--exclude", nargs="*", default=[], help="export: sheets whose items are not drawn again")
     p.add_argument("--out", help="agree: output JSON (default results/judge_agreement.json)")
     p.add_argument("--annotator", default="human", help='agree: who labelled the sheet ("human" or a model name)')
+    p.add_argument(
+        "--reviewed-by",
+        default=None,
+        help='agree: who reviewed the labels afterwards and accepted them unchanged (e.g. "author")',
+    )
     p.set_defaults(func=_cmd_validation)
 
     p = sub.add_parser("compare", help="final tables, figures and results/summary.json")

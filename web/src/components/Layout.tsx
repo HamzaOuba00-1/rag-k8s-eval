@@ -33,7 +33,7 @@ export function Footer() {
   return (
     <footer className="mx-auto w-full max-w-5xl px-4 pb-28 text-[11px] leading-relaxed text-faint md:px-10 md:pb-8">
       <div className="border-t border-line pt-6">
-        <p>AI-generated answers: check the cited pages. Questions are sent to Groq to generate answers and are not stored.</p>
+        <p>AI-generated answers: check the cited pages. Questions are sent to Groq and are not stored.</p>
         <p className="mt-1">
           Docs: The Kubernetes Authors,{" "}
           <a className="underline decoration-line-strong underline-offset-2 hover:text-muted" href="https://creativecommons.org/licenses/by/4.0/"

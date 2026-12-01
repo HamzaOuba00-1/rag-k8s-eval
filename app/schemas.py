@@ -165,6 +165,10 @@ class AgreementRow(BaseModel):
 
 class JudgeAgreement(BaseModel):
     annotator: str = Field(description="Who labelled the sample: 'human' or a model name")
+    reviewed_by: str | None = Field(
+        default=None,
+        description="Who reviewed the labels afterwards and accepted them unchanged (not a blind annotation)",
+    )
     n_items: int
     metrics: list[AgreementRow]
 

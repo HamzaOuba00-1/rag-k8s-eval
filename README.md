@@ -41,7 +41,8 @@ out-of-corpus questions; 95% bootstrap intervals; comparisons are paired on the 
   **6.1 s measured cold start**, daily and per-visitor quotas, strict CSP.
   *(results/onnx_parity.json, docs/DEPLOY.md)*
 - **Honest limits**: RAGAS scores come from one LLM judge, checked against another
-  LLM, **not validated by humans**; the gold set is small. See [Limitations](#limitations).
+  LLM whose labels the author reviewed and accepted unchanged; there is **no
+  independent, blind human annotation** yet, and the gold set is small. See [Limitations](#limitations).
 
 ## What this project demonstrates
 
@@ -106,7 +107,7 @@ Same contexts (`fixed_hybrid_rerank`), same prompt, same judge. Δ = paired boot
 ### How far can the judge be trusted?
 
 <!-- BEGIN:agreement -->
-40 answers labelled by an LLM (claude-opus-5-5, 0 / 0.5 / 1) without seeing the judge's scores: this is agreement between two models, not a human validation. Bias > 0 = judge more lenient than the annotator. n/a = one side gives the same value to every answer.
+40 answers labelled by an LLM (claude-opus-5-5, 0 / 0.5 / 1) without seeing the judge's scores, then reviewed and accepted unchanged by the author (not an independent, blind human annotation): this is agreement between two models, not a human validation. Bias > 0 = judge more lenient than the annotator. n/a = one side gives the same value to every answer.
 
 | Metric | Spearman [95% CI] | MAE | Bias (judge - annotator) | Cohen's κ (≥ 0.5) | Mean, annotator / judge |
 |---|---|---|---|---|---|
@@ -206,8 +207,8 @@ The gold set is small (45 factual questions) and its review was LLM-assisted, th
 validated by the author; questions drafted from structure chunks favour that strategy,
 which is why a neutral page-based subset is reported. The application generator is a
 preview model on a free API tier. RAGAS scores come from a single 12B judge with no
-human validation (its agreement with another LLM is reported above, under a strong
-ceiling effect). Details in [REPORT.md](REPORT.md#7-limitations).
+independent human validation (its agreement with another LLM, whose labels the author
+reviewed and accepted unchanged, is reported above, under a strong ceiling effect). Details in [REPORT.md](REPORT.md#7-limitations).
 
 ## License and attribution
 

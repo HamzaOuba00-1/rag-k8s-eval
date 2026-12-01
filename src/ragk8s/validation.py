@@ -247,8 +247,13 @@ def agree(
     scores_dir: Path = config.RESULTS_DIR / "judge",
     out: Path = OUT_PATH,
     annotator: str = "human",
+    reviewed_by: str | None = None,
 ) -> dict[str, Any]:
-    """``annotator`` is recorded with the result: "human", or the model that labelled the sheet."""
+    """``annotator`` is recorded with the result: "human", or the model that labelled the sheet.
+
+    ``reviewed_by`` records who read the annotator's labels afterwards and accepted them
+    unchanged (e.g. "author"). Such a review is not an independent, blind annotation.
+    """
     from openpyxl import load_workbook
 
     wb = load_workbook(path, read_only=True)
@@ -266,7 +271,13 @@ def agree(
     missing = [str(lab["item"]) for lab in labels if any(lab.get(c) in (None, "") for c in PAIRS)]
     if missing:
         raise ValueError(f"unlabelled items: {', '.join(missing)}")
-    result: dict[str, Any] = {"n_items": len(labels), "sheet": str(path), "annotator": annotator, "metrics": {}}
+    result: dict[str, Any] = {
+        "n_items": len(labels),
+        "sheet": str(path),
+        "annotator": annotator,
+        "reviewed_by": reviewed_by,
+        "metrics": {},
+    }
     for human_col, metric in PAIRS.items():
         h, j = [], []
         for lab in labels:

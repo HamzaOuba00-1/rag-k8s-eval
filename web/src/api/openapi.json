@@ -841,6 +841,18 @@
             "title": "Annotator",
             "description": "Who labelled the sample: 'human' or a model name"
           },
+          "reviewed_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewed By",
+            "description": "Who reviewed the labels afterwards and accepted them unchanged (not a blind annotation)"
+          },
           "n_items": {
             "type": "integer",
             "title": "N Items"

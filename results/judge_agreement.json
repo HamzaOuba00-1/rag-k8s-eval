@@ -2,6 +2,7 @@
   "n_items": 40,
   "sheet": "eval\\review\\judge_validation_claude.xlsx",
   "annotator": "claude-opus-5-5",
+  "reviewed_by": "author",
   "metrics": {
     "faithfulness": {
       "human_label": "supported",

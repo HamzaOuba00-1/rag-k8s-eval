@@ -117,3 +117,8 @@ def test_agree_records_the_annotator(tmp_path: Path) -> None:
     wb.save(sheet)
     result = validation.agree(sheet, scores_dir=scores, out=tmp_path / "a.json", annotator="claude-opus-5-5")
     assert result["annotator"] == "claude-opus-5-5"
+    assert result["reviewed_by"] is None
+    reviewed = validation.agree(
+        sheet, scores_dir=scores, out=tmp_path / "b.json", annotator="claude-opus-5-5", reviewed_by="author"
+    )
+    assert reviewed["reviewed_by"] == "author"

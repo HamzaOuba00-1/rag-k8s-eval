@@ -323,6 +323,11 @@ export interface components {
              * @description Who labelled the sample: 'human' or a model name
              */
             annotator: string;
+            /**
+             * Reviewed By
+             * @description Who reviewed the labels afterwards and accepted them unchanged (not a blind annotation)
+             */
+            reviewed_by?: string | null;
             /** N Items */
             n_items: number;
             /** Metrics */

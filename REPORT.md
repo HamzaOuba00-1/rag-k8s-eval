@@ -71,7 +71,9 @@ retrieval choices make a measurable difference once uncertainty is accounted for
   Cohen's kappa. A first human pass was discarded by its author as unreliable. The
   reported sample is a second, non-overlapping draw (the first 40 items excluded)
   labelled by an LLM (`claude-opus-5-5`), so it measures agreement between two
-  models, not a human validation.
+  models, not a human validation. The author then read these labels and accepted
+  them unchanged; having seen them first, this review is not an independent, blind
+  human annotation.
 - **Statistics.** 95% percentile bootstrap (10,000 resamples) over questions;
   comparisons use paired bootstrap differences on the questions scored in both.
 
@@ -135,7 +137,7 @@ Same contexts (`fixed_hybrid_rerank`), same prompt, same judge. Δ = paired boot
 ### 6.4 Judge agreement check
 
 <!-- BEGIN:agreement -->
-40 answers labelled by an LLM (claude-opus-5-5, 0 / 0.5 / 1) without seeing the judge's scores: this is agreement between two models, not a human validation. Bias > 0 = judge more lenient than the annotator. n/a = one side gives the same value to every answer.
+40 answers labelled by an LLM (claude-opus-5-5, 0 / 0.5 / 1) without seeing the judge's scores, then reviewed and accepted unchanged by the author (not an independent, blind human annotation): this is agreement between two models, not a human validation. Bias > 0 = judge more lenient than the annotator. n/a = one side gives the same value to every answer.
 
 | Metric | Spearman [95% CI] | MAE | Bias (judge - annotator) | Cohen's κ (≥ 0.5) | Mean, annotator / judge |
 |---|---|---|---|---|---|
@@ -175,7 +177,8 @@ read as levels, not as evidence that the judge separates good from bad answers.
   reported on the page-based subset, which is small.
 - **Single, unvalidated judge.** RAGAS scores depend on one 12B judge. No human
   validation is reported: the first human pass was discarded, and the agreement in
-  6.4 is with another LLM, on 40 answers dominated by a ceiling effect.
+  6.4 is with another LLM, on 40 answers dominated by a ceiling effect. The author's
+  review of those labels (accepted unchanged) was not blind.
 - **Preview model and free tier.** `qwen/qwen3.8-27b` is a preview model on Groq; its
   serving is not guaranteed to be deterministic or to stay available.
 - **Traceability gaps, stated as they are.** The reference 7B run on Kaggle has no

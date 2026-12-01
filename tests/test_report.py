@@ -131,3 +131,10 @@ def test_agreement_block_names_an_llm_annotator_and_handles_constant_sides(
     block = report.agreement_block()
     assert "claude-opus-5-5" in block and "not a human validation" in block
     assert "| faithfulness | n/a [n/a, n/a] |" in block and "0.99 / 0.97" in block
+    assert "reviewed" not in block
+
+    data["reviewed_by"] = "author"
+    (tmp_path / "judge_agreement.json").write_text(json.dumps(data), encoding="utf-8")
+    block = report.agreement_block()
+    assert "reviewed and accepted unchanged by the author" in block
+    assert "not an independent, blind human annotation" in block and "not a human validation" in block

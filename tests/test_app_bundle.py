@@ -128,6 +128,7 @@ def test_judge_metrics_stay_null_until_the_judge_run_is_complete(tree: Path) -> 
     agreement = {
         "n_items": 40,
         "annotator": "claude-opus-5-5",
+        "reviewed_by": "author",
         "metrics": {
             "faithfulness": {
                 "n": 40,
@@ -151,5 +152,6 @@ def test_judge_metrics_stay_null_until_the_judge_run_is_complete(tree: Path) -> 
     assert "NaN" not in text
     gen = json.loads(text)["scores"]["generation"]
     assert gen["judge_agreement"]["annotator"] == "claude-opus-5-5"
+    assert gen["judge_agreement"]["reviewed_by"] == "author"
     row = gen["judge_agreement"]["metrics"][0]
     assert row["metric"] == "faithfulness" and row["bias"] == -0.01 and row["kappa"] is None

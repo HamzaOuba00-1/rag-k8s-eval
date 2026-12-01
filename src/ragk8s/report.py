@@ -139,9 +139,15 @@ def agreement_block() -> str:
     if annotator == "human":
         who = f"{data['n_items']} answers labelled blind by a human (0 / 0.5 / 1)."
     else:
+        reviewed = data.get("reviewed_by")
+        review = (
+            f", then reviewed and accepted unchanged by the {reviewed} (not an independent, blind human annotation)"
+            if reviewed
+            else ""
+        )
         who = (
             f"{data['n_items']} answers labelled by an LLM ({annotator}, 0 / 0.5 / 1) without seeing the judge's "
-            "scores: this is agreement between two models, not a human validation."
+            f"scores{review}: this is agreement between two models, not a human validation."
         )
     lines = [
         f"{who} Bias > 0 = judge more lenient than the annotator. n/a = one side gives the same value to every answer.",

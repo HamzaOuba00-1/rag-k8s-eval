@@ -152,10 +152,11 @@ test("scores name an LLM annotator and say it is not a human validation", async 
     ...scores,
     generation: {
       app_model: "qwen3.8-27b", reference_model: "qwen2.5-7b-instruct", best_config: "fixed_hybrid_rerank",
-      judge: null, judge_complete: true, configs: [row], reference: { ...row, model: "qwen2.5-7b-instruct" },
+      judge: { model: "gemma4:12b-it-q8_0" }, judge_complete: true, configs: [row],
+      reference: { ...row, model: "qwen2.5-7b-instruct" },
       generated_at: null,
       judge_agreement: {
-        annotator: "claude-opus-5-5", n_items: 40,
+        annotator: "claude-opus-5-5", reviewed_by: "author", n_items: 40,
         metrics: [{ metric: "faithfulness", n: 40, spearman: -0.04, spearman_ci: [-0.09, -0.03], mae: 0.04,
           bias: -0.01, bias_ci: [-0.05, 0.03], kappa: null, annotator_mean: 0.99, judge_mean: 0.97 }],
       },
@@ -165,6 +166,9 @@ test("scores name an LLM annotator and say it is not a human validation", async 
   renderAt("/scores");
   expect(await screen.findByText("claude-opus-5-5")).toBeInTheDocument();
   expect(screen.getByText(/not a human validation/)).toBeInTheDocument();
+  expect(screen.getByText(/reviewed and accepted unchanged by the author/)).toBeInTheDocument();
+  expect(screen.getByText("gemma4:12b-it-q8_0")).toBeInTheDocument();
+  expect(screen.queryByText(/Human evaluation/)).toBeNull();
   expect(screen.getByText("−0.01")).toBeInTheDocument();
 });
 
