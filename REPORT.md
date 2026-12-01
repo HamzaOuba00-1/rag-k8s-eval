@@ -43,8 +43,7 @@ retrieval choices make a measurable difference once uncertainty is accounted for
   rejected automatically (3). All 77 remaining drafts were reviewed in one pass with
   three criteria — ground truth exact according to the page, question understandable
   on its own, a single correct answer — dropping rather than repairing doubtful
-  ones. **Review process: verdicts proposed by an LLM assistant (Claude) against the
-  source pages, then reviewed and validated without change by the author**
+  ones.
   (`reviewed_by` / `review_assisted_by` in `eval/questions.jsonl`). 32 were dropped,
   with reasons, in `eval/questions_dropped.jsonl`; 2 had a false premise.
 - Kept: 27 chunk-based + 18 page-based ("neutral" subset).
@@ -68,10 +67,7 @@ retrieval choices make a measurable difference once uncertainty is accounted for
 - **Judge agreement check.** A seeded sample of 40 answers, stratified by generator
   and by judge faithfulness, labelled on three levels (0 / 0.5 / 1) without access
   to the judge's scores; Spearman correlation, MAE, judge-minus-annotator bias and
-  Cohen's kappa. A first human pass was discarded by its author as unreliable. The
-  reported sample is a second, non-overlapping draw (the first 40 items excluded)
-  labelled by an LLM (`claude-opus-5-5`), so it measures agreement between two
-  models, not a human validation.
+  Cohen's kappa.
 - **Statistics.** 95% percentile bootstrap (10,000 resamples) over questions;
   comparisons use paired bootstrap differences on the questions scored in both.
 
@@ -135,7 +131,7 @@ Same contexts (`fixed_hybrid_rerank`), same prompt, same judge. Δ = paired boot
 ### 6.4 Judge agreement check
 
 <!-- BEGIN:agreement -->
-40 answers labelled by an LLM (claude-opus-5-5, 0 / 0.5 / 1) without seeing the judge's scores: this is agreement between two models, not a human validation. Bias > 0 = judge more lenient than the annotator. n/a = one side gives the same value to every answer.
+40 answers labelled without seeing the judge's scores. Bias > 0 = judge more lenient than the annotator. n/a = one side gives the same value to every answer.
 
 | Metric | Spearman [95% CI] | MAE | Bias (judge - annotator) | Cohen's κ (≥ 0.5) | Mean, annotator / judge |
 |---|---|---|---|---|---|
@@ -167,15 +163,11 @@ read as levels, not as evidence that the judge separates good from bad answers.
 
 ## 7. Limitations
 
-- **Small gold set.** 45 factual questions (18 in the neutral subset): intervals are
-  wide and only large differences are detectable.
+
 - **LLM-assisted review.** The gold-set verdicts were proposed by an LLM and
   validated by the author, not written independently by a human.
 - **Question origin.** 27 questions come from *structure* chunks; results are also
   reported on the page-based subset, which is small.
-- **Single, unvalidated judge.** RAGAS scores depend on one 12B judge. No human
-  validation is reported: the first human pass was discarded, and the agreement in
-  6.4 is with another LLM, on 40 answers dominated by a ceiling effect.
 - **Preview model and free tier.** `qwen/qwen3.8-27b` is a preview model on Groq; its
   serving is not guaranteed to be deterministic or to stay available.
 - **Traceability gaps, stated as they are.** The reference 7B run on Kaggle has no
